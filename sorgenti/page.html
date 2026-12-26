@@ -65,6 +65,7 @@ select,input[type=text],input[type=number]{min-height:44px;border-radius:14px;bo
 .vol{display:flex;align-items:center;gap:8px}.vol .pill{min-height:44px}.vol .pill[aria-pressed=true]{background:none;color:var(--mut);border:1px dashed var(--line);text-decoration:line-through}input[type=range]{accent-color:#BF8C3A;width:92px;height:44px}
 @media(max-width:620px){body{padding:16px 10px 190px}.card{padding:20px 14px;border-radius:24px}#grid{gap:5px}.bar{min-height:78px;border-radius:14px}.bar b{font-size:1.45rem}.bar.two b{font-size:.98rem}.bar.two small{font-size:.68rem}.bar em{font-size:.6rem;right:6px}#pos{flex:1 1 120px;font-size:.86rem}.vol{flex:1 1 calc(50% - 8px)}.vol .pill{padding:7px 11px;font-size:.78rem}.vol input{flex:1;width:40px}#presets{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:3px 14px 8px}#presets .pill{flex:none}}
 #msg{position:fixed;z-index:10;left:50%;bottom:150px;transform:translate(-50%,16px);max-width:calc(100% - 32px);background:#111;color:#E6C168;border:1px solid #BF8C3A;border-radius:20px;padding:12px 20px;opacity:0;pointer-events:none;transition:.2s}#msg.on{opacity:1;transform:translate(-50%,0)}#msg.bad{color:#fff;background:#A02818}
+.wide{grid-column:1/-1}#meter{flex:1 1 120px;max-width:240px;height:10px;border-radius:9px;background:var(--line);overflow:hidden}#lev{display:block;height:100%;width:0;background:var(--gold)}#lev.hot{background:var(--red)}#rec{min-height:50px;min-width:130px}#rec.live{background:var(--red);color:var(--bg)}#trk{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}#trk .row{margin-top:12px}#ofsN{min-width:52px;font-variant-numeric:tabular-nums}
 footer{color:var(--mut);font-size:.84rem;margin:26px 6px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{body{background:#fff;color:#000;padding:0}#dock,#msg,.noprint,#tools,#hint,#presets,.build,#deg,#oth{display:none!important}.card{border:0;box-shadow:none;padding:0}.cols{display:block}.bar{break-inside:avoid;border-color:#999}}
@@ -95,6 +96,13 @@ footer{color:var(--mut);font-size:.84rem;margin:26px 6px 0}
 <div class="row" id="dl"><button type="button" class="pill cta" data-w="d,b">Batteria e basso separati</button><button type="button" class="pill" data-w="d">Solo batteria</button><button type="button" class="pill" data-w="b">Solo basso</button><button type="button" class="pill" data-w="mix">Mix</button></div>
 <p class="note">WAV a 44,1 kHz. I file partono nello stesso istante: mettili a inizio progetto e sono già allineati.</p></section>
 </div>
+<section class="card noprint wide" id="recCard"><h2>Registra sopra</h2>
+<div class="row"><button type="button" class="pill cta" id="rec">Registra</button><span id="meter" aria-hidden="true"><span id="lev"></span></span><label class="f" id="micL" hidden>Ingresso <select id="mic"><option value="">Microfono</option></select></label><button type="button" class="pill" id="cal">Tara il ritardo</button></div>
+<p class="note">Metti le cuffie, meglio col filo: parte la base e canti o suoni sopra. La prima volta premi Tara il ritardo tenendo una cuffia appoggiata al microfono: sentirai otto colpi.</p>
+<div id="trk" hidden><p id="tinfo"></p>
+<div class="row"><button type="button" class="pill cta" id="tplay">Riascolta con la base</button><label class="f">Volume <input type="range" id="vt" min="0" max="2" step=".05" value="1"></label><label class="f">Ritardo tolto <input type="range" id="ofs" min="0" max="500" step="1"><span id="ofsN"></span></label></div>
+<div class="row" id="tdl"><button type="button" class="pill" data-t="all">Tre tracce separate</button><button type="button" class="pill" data-t="t">Solo registrazione</button><button type="button" class="pill" data-t="mix">Provino con la base</button></div>
+<p class="note">Se senti la registrazione in ritardo sulla base alza il valore, se è in anticipo abbassalo. Scaricala prima di chiudere la pagina: non resta salvata.</p></div></section>
 <section class="card noprint"><h2>Prendi il giro da un brano</h2>
 <label id="drop"><b>Scegli o trascina un brano</b>MP3, WAV o M4A. Resta sul tuo dispositivo.<input type="file" id="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac"></label>
 <div id="sprog" hidden><div id="sbar"></div></div><p id="sst" role="status"></p><audio id="aud" preload="auto"></audio>
