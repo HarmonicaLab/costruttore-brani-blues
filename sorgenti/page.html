@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giri Blues · Simone Nobile Blues Band</title>
+<meta name="description" content="Costruisci un giro blues grado per grado e scarica batteria e basso su tracce separate.">
+<style>
+/*FONTS*/
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{--bg:#F2EEE6;--ink:#111;--mut:#6a655b;--gold:#8F6420;--red:#A02818;--glass:rgba(255,255,255,.55);--in:rgba(255,255,255,.65);--edge:rgba(255,255,255,.9);--line:rgba(17,17,17,.14);--sh:0 18px 50px rgba(60,45,20,.15),0 2px 6px rgba(60,45,20,.07);--act:linear-gradient(180deg,#2b2b2b,#0b0b0b);--actT:#E6C168;--cta:linear-gradient(180deg,#E3BF63,#B98F2E);--bar:rgba(247,244,238,.86);color-scheme:light}
+body.dark{--bg:#111;--ink:#F2EEE6;--mut:#a39d91;--gold:#D6A94F;--red:#EC7864;--glass:rgba(255,255,255,.06);--in:rgba(255,255,255,.08);--edge:rgba(255,255,255,.14);--line:rgba(255,255,255,.16);--sh:0 18px 50px rgba(0,0,0,.5);--act:var(--cta);--actT:#111;--bar:rgba(28,27,25,.88);color-scheme:dark}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:700 15px/1.45 'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:20px 16px 150px;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:auto}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:6px 4px 22px}
+h1{font:italic 800 clamp(1.9rem,6vw,3.3rem)/1 'Montserrat',sans-serif;letter-spacing:-.03em;text-transform:uppercase;color:var(--gold)}h1 span{color:var(--red)}
+header p{margin-top:8px;color:var(--mut)}
+.card{background:var(--glass);border:1px solid var(--edge);border-radius:30px;box-shadow:var(--sh),inset 0 1px 0 var(--edge);padding:24px 26px}
+.cols{display:grid;gap:16px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}.stack{display:grid;gap:16px}
+@media(max-width:960px){.cols{grid-template-columns:minmax(0,1fr)}}
+h2{font:italic 800 1.3rem/1.1 'Montserrat',sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:14px}
+h3{font:italic 800 .86rem/1.2 'Montserrat',sans-serif;color:var(--mut);margin:18px 0 8px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hd span{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{min-height:40px;padding:7px 15px;border-radius:99px;border:1px solid var(--line);background:var(--in);font:italic 800 .84rem/1.1 'Montserrat',sans-serif;transition:border-color .15s,transform .1s}
+.pill:active{transform:scale(.97)}@media(hover:hover){.pill:not(:disabled):hover,.deg:hover,.sty:hover,.bar:hover{border-color:var(--gold)}}
+.pill[aria-pressed=true]{background:var(--act);color:var(--actT);border-color:transparent}
+.cta{background:var(--cta);color:#111;border-color:transparent;box-shadow:0 6px 18px rgba(185,143,46,.3)}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 12px}
+.bar{position:relative;min-height:92px;border-radius:18px;border:1px solid var(--line);background:var(--in);padding:16px 4px 6px;text-align:center}
+.bar i{position:absolute;left:10px;top:6px;font:700 .72rem/1 'Montserrat';color:var(--mut)}.bar em{position:absolute;right:9px;top:6px;font:italic 800 .7rem/1 'Montserrat';color:var(--red)}
+.hs{display:flex;height:100%;align-items:center}.h{flex:1;display:block;border-radius:12px;padding:3px 0}.h+.h{border-left:1px solid var(--line)}.hsel{background:rgba(191,140,58,.24)}
+.bar b,.deg b,#addL b{font:400 1.9rem/1.1 'Anton',Impact,sans-serif;color:var(--ink);white-space:nowrap}.bar b.t{color:var(--gold)}.bar b.v{color:var(--red)}
+sup{font-size:.5em;line-height:0;vertical-align:.75em;margin-left:1px}
+.bar small{display:block;color:var(--mut);font-size:.8rem}.bar.two b{font-size:1.35rem}
+.bar.mute{opacity:.5;border-style:dashed}.bar.stop{border-style:dashed;border-color:var(--red)}
+.bar.sel{outline:3px solid var(--gold);outline-offset:1px}
+.bar.now{background:var(--act);border-color:transparent}.bar.now b,.bar.now small,.bar.now i,.bar.now em{color:var(--actT)}
+.empty{grid-column:1/-1;color:var(--mut);padding:18px 4px;list-style:none}
+#hint{color:var(--mut);margin-bottom:8px}
+.build{margin-top:18px;padding:14px;border-radius:22px;border:1px solid var(--line);background:var(--in)}
+.step{display:inline-flex;align-items:center;gap:4px}.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--in);font-size:1.25rem;line-height:1}
+.num{font:400 1.8rem/1 'Anton',Impact,sans-serif;min-width:44px;text-align:center}
+#addL{margin-right:auto}#addL b{font-size:1.4rem}
+.degs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.deg,.sty{border:1px solid var(--line);background:var(--in);border-radius:18px;padding:10px 12px;text-align:left}
+.deg b{font-size:1.45rem;margin-right:6px}.deg small{color:var(--mut);font-size:.82rem}.deg span,.sty span{display:block;color:var(--mut);font-size:.8rem;line-height:1.25;margin-top:3px}
+.deg[aria-pressed=true],.sty[aria-pressed=true]{background:var(--act);border-color:transparent}.deg[aria-pressed=true] *,.sty[aria-pressed=true] *{color:var(--actT)}
+.sty b{font:italic 800 .95rem/1.15 'Montserrat',sans-serif}#styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+select,input[type=text],input[type=number]{min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--in);padding:6px 12px;font-size:16px}select option{color:#111;background:#fff}
+#bpm,#sbpm{width:84px;text-align:center;font:400 1.6rem/1 'Anton',Impact,sans-serif;appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
+#dur{margin-bottom:12px;color:var(--mut)}.note{color:var(--mut);font-size:.88rem;margin-top:12px}
+#drop{display:block;border:2px dashed var(--line);border-radius:22px;padding:22px;text-align:center;cursor:pointer}#drop.over{border-color:var(--gold)}#drop b{display:block;font:italic 800 1.05rem 'Montserrat'}#drop input{position:absolute;opacity:0;width:1px;height:1px}#drop:focus-within{outline:3px solid var(--gold)}
+#sprog{height:8px;border-radius:9px;background:var(--line);margin-top:14px;overflow:hidden}#sbar{height:100%;width:0;background:var(--cta)}#sst{margin-top:8px;color:var(--mut)}
+#sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;max-height:340px;overflow:auto;margin:14px 0;padding:4px}
+.mini{min-height:58px;border-radius:13px;opacity:.6}.mini b{font-size:1.15rem}.mini.in{opacity:1;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.unsure{border-style:dashed}.unsure b::after{content:'?';font-size:.7em;color:var(--red);margin-left:3px}
+#sname2{overflow-wrap:anywhere;margin:14px 0 10px}label.f{display:inline-flex;align-items:center;gap:8px}
+#saved{list-style:none;display:grid;gap:8px;margin-top:14px}#saved li{display:flex;gap:8px;align-items:center}.open{flex:1;text-align:left;border:1px solid var(--line);background:var(--in);border-radius:16px;padding:9px 14px}.open small{display:block;color:var(--mut)}.open b{overflow-wrap:anywhere}
+#save{display:flex;gap:8px}#save input{flex:1}
+#dock{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(980px,calc(100% - 20px));display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px 14px;border-radius:30px;background:var(--bar);border:1px solid var(--edge);box-shadow:0 14px 40px rgba(0,0,0,.24);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%)}
+#play{min-width:118px;min-height:50px;font-size:1rem}#play.on{background:var(--red);color:var(--bg)}#pos{flex:1 1 130px;font-variant-numeric:tabular-nums}
+.vol{display:flex;align-items:center;gap:8px}.vol .pill{min-height:44px}.vol .pill[aria-pressed=true]{background:none;color:var(--mut);border:1px dashed var(--line);text-decoration:line-through}input[type=range]{accent-color:#BF8C3A;width:92px;height:44px}
+@media(max-width:620px){body{padding:16px 10px 190px}.card{padding:20px 14px;border-radius:24px}#grid{gap:5px}.bar{min-height:78px;border-radius:14px}.bar b{font-size:1.45rem}.bar.two b{font-size:.98rem}.bar.two small{font-size:.68rem}.bar em{font-size:.6rem;right:6px}#pos{flex:1 1 120px;font-size:.86rem}.vol{flex:1 1 calc(50% - 8px)}.vol .pill{padding:7px 11px;font-size:.78rem}.vol input{flex:1;width:40px}#presets{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:3px 14px 8px}#presets .pill{flex:none}}
+#msg{position:fixed;z-index:10;left:50%;bottom:150px;transform:translate(-50%,16px);max-width:calc(100% - 32px);background:#111;color:#E6C168;border:1px solid #BF8C3A;border-radius:20px;padding:12px 20px;opacity:0;pointer-events:none;transition:.2s}#msg.on{opacity:1;transform:translate(-50%,0)}#msg.bad{color:#fff;background:#A02818}
+footer{color:var(--mut);font-size:.84rem;margin:26px 6px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff;color:#000;padding:0}#dock,#msg,.noprint,#tools,#hint,#presets,.build,#deg,#oth{display:none!important}.card{border:0;box-shadow:none;padding:0}.cols{display:block}.bar{break-inside:avoid;border-color:#999}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Giri <span>Blues</span></h1><p>Simone Nobile Blues Band</p></div><div class="row noprint" role="group" aria-label="Tema"><button type="button" class="pill" id="tl">Chiaro</button><button type="button" class="pill" id="td">Scuro</button></div></header>
+<main class="cols">
+<section class="card" id="giro"><div class="hd"><h2>Il giro</h2><span id="len"></span></div>
+<div class="row" id="presets" aria-label="Giri pronti"></div>
+<div id="grid"></div>
+<p id="hint" aria-live="polite"></p>
+<div class="row" id="tools"><button type="button" class="pill" data-a="split">Dividi in due</button><button type="button" class="pill" data-a="stop">Stop</button><button type="button" class="pill" data-a="mute">Vuota</button><button type="button" class="pill" data-a="dup">Duplica</button><button type="button" class="pill" data-a="left" aria-label="Sposta indietro">←</button><button type="button" class="pill" data-a="right" aria-label="Sposta avanti">→</button><button type="button" class="pill" data-a="del">Elimina</button><button type="button" class="pill" data-a="undo">Annulla</button><button type="button" class="pill" data-a="redo">Ripeti</button><button type="button" class="pill" data-a="clear">Svuota tutto</button></div>
+<div class="build row"><span class="step"><button type="button" id="nm" aria-label="Una battuta in meno">−</button><span class="num" id="addN"></span><button type="button" id="np" aria-label="Una battuta in più">+</button></span><span id="addL"></span><button type="button" class="pill" id="put" hidden></button><button type="button" class="pill cta" id="add">Aggiungi in fondo</button></div>
+<div id="deg"></div>
+<h3>Qualsiasi altro grado</h3><div class="row" id="oth"><select id="oR" aria-label="Grado"></select><select id="oQ" aria-label="Tipo di accordo"></select></div>
+</section>
+<div class="stack noprint">
+<section class="card"><h2>Il groove</h2><div id="styles"></div>
+<h3>Tonalità</h3><div class="row" id="keys"></div>
+<h3>Tempo</h3><div class="row"><span class="step"><button type="button" id="bm" aria-label="Più lento">−</button><input type="number" id="bpm" min="40" max="260" inputmode="numeric" aria-label="BPM"><button type="button" id="bp" aria-label="Più veloce">+</button></span><button type="button" class="pill" id="tap">Batti il tempo</button></div>
+<h3>Linea di basso</h3><div class="row" id="lines"></div>
+<h3>Suono del basso</h3><div class="row" id="snd"></div></section>
+<section class="card"><h2>Scarica la base</h2><p id="dur"></p>
+<div class="row"><span class="step"><button type="button" id="cm" aria-label="Un giro in meno">−</button><span class="num" id="chN"></span><button type="button" id="cp" aria-label="Un giro in più">+</button></span><span>giri di fila</span></div>
+<div class="row" style="margin:12px 0 18px"><button type="button" class="pill" id="count">Attacco 1-2-3-4</button><button type="button" class="pill" id="fill">Fill a fine giro</button><button type="button" class="pill" id="end">Finale</button></div>
+<div class="row" id="dl"><button type="button" class="pill cta" data-w="d,b">Batteria e basso separati</button><button type="button" class="pill" data-w="d">Solo batteria</button><button type="button" class="pill" data-w="b">Solo basso</button><button type="button" class="pill" data-w="mix">Mix</button></div>
+<p class="note">WAV a 44,1 kHz. I file partono nello stesso istante: mettili a inizio progetto e sono già allineati.</p></section>
+</div>
+<section class="card noprint"><h2>Prendi il giro da un brano</h2>
+<label id="drop"><b>Scegli o trascina un brano</b>MP3, WAV o M4A. Resta sul tuo dispositivo.<input type="file" id="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac"></label>
+<div id="sprog" hidden><div id="sbar"></div></div><p id="sst" role="status"></p><audio id="aud" preload="auto"></audio>
+<div id="sres" hidden><p id="sname2"></p>
+<div class="row"><button type="button" class="pill" id="splay">Ascolta il brano</button><label class="f">Tonalità <select id="sk"></select></label><label class="f">BPM <input type="number" id="sbpm" min="35" max="280"></label><button type="button" class="pill" id="sh">Metà</button><button type="button" class="pill" id="s2">Doppio</button></div>
+<div class="row" style="margin-top:8px"><span>Il battere cade</span><button type="button" class="pill" id="sl">un quarto prima</button><button type="button" class="pill" id="sr">un quarto dopo</button></div>
+<div id="sgrid"></div>
+<div class="row"><span>Prendo</span><span class="step"><button type="button" id="fm" aria-label="Una battuta in meno">−</button><span class="num" id="fn"></span><button type="button" id="fp" aria-label="Una battuta in più">+</button></span><span id="fl"></span><button type="button" class="pill cta" id="take">Porta nel giro</button></div>
+<p class="note">Tocca la battuta da cui partire. Il punto interrogativo segna quelle da controllare a orecchio.</p></div></section>
+<section class="card noprint"><h2>I miei giri</h2><form id="save"><input type="text" id="sname" maxlength="60" placeholder="Nome del giro" aria-label="Nome del giro"><button class="pill cta">Salva</button></form><ul id="saved"></ul><div class="row" style="margin-top:14px"><button type="button" class="pill" id="print">Stampa la griglia</button></div><p class="note">I giri restano salvati in questo browser.</p></section>
+</main>
+<footer>Suoni veri campionati, di pubblico dominio (CC0): batteria Virtuosity Drums, contrabbasso Meatbass e basso elettrico Pastabass di Karoryfer Samples.</footer>
+</div>
+<div id="dock"><button type="button" class="pill cta" id="play">Ascolta</button><span id="pos"></span><span class="vol"><button type="button" class="pill" id="md" aria-label="Muto batteria">Batteria</button><input type="range" id="vd" min="0" max="1.2" step=".05" aria-label="Volume batteria"></span><span class="vol"><button type="button" class="pill" id="mb" aria-label="Muto basso">Basso</button><input type="range" id="vb" min="0" max="1.2" step=".05" aria-label="Volume basso"></span></div>
+<div id="msg" role="status"></div>
+<script type="application/json" id="bank">/*BANK*/</script>
+<script type="text/plain" id="wk">/*WORKER*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
