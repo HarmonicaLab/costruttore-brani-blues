@@ -2,7 +2,7 @@
 
 Strumento della Simone Nobile Blues Band per costruire un giro blues battuta per battuta e scaricare batteria e basso su tracce separate.
 
-- **Apri lo strumento:** https://harmonicalab.github.io/giri-blues/
+- **Apri lo strumento:** https://harmonicalab.github.io/costruttore-brani-blues/
 - `index.html` contiene tutto: pagina, suoni e riconoscimento dei gradi. Funziona anche senza internet.
 - `sorgenti/` contiene il codice senza i suoni, più comodo da leggere.
 
