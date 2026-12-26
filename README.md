@@ -1,4 +1,4 @@
-# Giri Blues
+# Costruttore Brani Blues
 
 Strumento della Simone Nobile Blues Band per costruire un giro blues battuta per battuta e scaricare batteria e basso su tracce separate.
 
